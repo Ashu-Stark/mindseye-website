@@ -1,0 +1,45 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "MindsEye Consultants: website demo",
+		"description": "Builds the MindsEye theme, pages and blog in the viewer's browser."
+	},
+	"landingPage": "/",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"steps": [
+		{
+			"step": "login",
+			"username": "admin",
+			"password": "password"
+		},
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "MindsEye Consultants",
+				"blogdescription": "Helping people and organizations thrive",
+				"timezone_string": "Asia/Kolkata",
+				"permalink_structure": "/%postname%/"
+			}
+		},
+		{
+			"step": "installTheme",
+			"themeData": {
+				"resource": "git:directory",
+				"url": "https://github.com/Ashu-Stark/mindseye-website",
+				"ref": "main",
+				"path": "mindseye-theme"
+			},
+			"options": {
+				"activate": true,
+				"targetFolderName": "mindseye"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require_once '/wordpress/wp-load.php'; mindseye_setup_site();"
+		}
+	]
+}

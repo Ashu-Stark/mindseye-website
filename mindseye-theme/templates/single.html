@@ -1,0 +1,82 @@
+<!-- wp:template-part {"slug":"header","tagName":"header","area":"header"} /-->
+
+<!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"0","bottom":"0"}}},"layout":{"type":"default"}} -->
+<main class="wp-block-group" style="margin-top:0;margin-bottom:0">
+	<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"9rem"}}},"backgroundColor":"sand","layout":{"type":"constrained","contentSize":"860px"}} -->
+	<div class="wp-block-group alignfull has-sand-background-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:9rem">
+		<!-- wp:post-terms {"term":"category","className":"me-eyebrow"} /-->
+		<!-- wp:post-title {"level":1,"fontSize":"xx-large"} /-->
+		<!-- wp:group {"style":{"spacing":{"blockGap":"0.5rem"}},"textColor":"muted","fontSize":"small","layout":{"type":"flex","flexWrap":"wrap"}} -->
+		<div class="wp-block-group has-muted-color has-text-color has-small-font-size">
+			<!-- wp:post-date /-->
+			<!-- wp:paragraph -->
+			<p>·</p>
+			<!-- /wp:paragraph -->
+			<!-- wp:post-time-to-read /-->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"style":{"spacing":{"margin":{"top":"-7rem"}}},"layout":{"type":"constrained","contentSize":"1000px"}} -->
+	<div class="wp-block-group" style="margin-top:-7rem">
+		<!-- wp:post-featured-image {"aspectRatio":"16/9","style":{"border":{"radius":"16px"}}} /-->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"}}},"layout":{"type":"constrained","contentSize":"760px"}} -->
+	<div class="wp-block-group me-article" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)">
+		<!-- wp:post-content {"layout":{"type":"constrained"}} /-->
+
+		<!-- wp:group {"className":"me-article-cta","style":{"border":{"radius":"14px"},"spacing":{"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|40","left":"var:preset|spacing|40","right":"var:preset|spacing|40"},"margin":{"top":"var:preset|spacing|50"}}},"backgroundColor":"navy","textColor":"white","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
+		<div class="wp-block-group me-article-cta has-white-color has-navy-background-color has-text-color has-background" style="border-radius:14px;margin-top:var(--wp--preset--spacing--50);padding-top:var(--wp--preset--spacing--40);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40);padding-left:var(--wp--preset--spacing--40)">
+			<!-- wp:paragraph {"fontFamily":"heading","fontSize":"large"} -->
+			<p class="has-heading-font-family has-large-font-size">Want to build these skills in your team?</p>
+			<!-- /wp:paragraph -->
+			<!-- wp:buttons -->
+			<div class="wp-block-buttons">
+				<!-- wp:button {"backgroundColor":"white","textColor":"navy"} -->
+				<div class="wp-block-button"><a class="wp-block-button__link has-navy-color has-white-background-color has-text-color has-background wp-element-button" href="/contact/">Talk to MindsEye</a></div>
+				<!-- /wp:button -->
+			</div>
+			<!-- /wp:buttons -->
+		</div>
+		<!-- /wp:group -->
+
+		<!-- wp:group {"className":"me-post-nav","style":{"spacing":{"margin":{"top":"var:preset|spacing|40"}}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
+		<div class="wp-block-group me-post-nav" style="margin-top:var(--wp--preset--spacing--40)">
+			<!-- wp:post-navigation-link {"type":"previous","showTitle":true,"label":"Previous: "} /-->
+			<!-- wp:post-navigation-link {"showTitle":true,"label":"Next: "} /-->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|60"}}},"backgroundColor":"mist","layout":{"type":"constrained","contentSize":"1200px"}} -->
+	<div class="wp-block-group alignfull has-mist-background-color has-background" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--60)">
+		<!-- wp:heading {"fontSize":"x-large"} -->
+		<h2 class="wp-block-heading has-x-large-font-size">More from the blog</h2>
+		<!-- /wp:heading -->
+		<!-- wp:query {"queryId":3,"query":{"perPage":3,"postType":"post","order":"desc","orderBy":"date","inherit":false},"style":{"spacing":{"margin":{"top":"var:preset|spacing|40"}}}} -->
+		<div class="wp-block-query" style="margin-top:var(--wp--preset--spacing--40)">
+			<!-- wp:post-template {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"260px"}} -->
+				<!-- wp:group {"className":"me-card me-post-card","style":{"border":{"radius":"14px"},"spacing":{"blockGap":"0"}},"backgroundColor":"white","layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+				<div class="wp-block-group me-card me-post-card has-white-background-color has-background" style="border-radius:14px">
+					<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/10"} /-->
+					<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|30","bottom":"var:preset|spacing|40","left":"var:preset|spacing|40","right":"var:preset|spacing|40"},"blockGap":"0.5rem"}},"layout":{"type":"flex","orientation":"vertical"}} -->
+					<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--30);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40);padding-left:var(--wp--preset--spacing--40)">
+						<!-- wp:post-terms {"term":"category","className":"me-eyebrow"} /-->
+						<!-- wp:post-title {"isLink":true,"level":3,"fontSize":"medium"} /-->
+					</div>
+					<!-- /wp:group -->
+				</div>
+				<!-- /wp:group -->
+			<!-- /wp:post-template -->
+		</div>
+		<!-- /wp:query -->
+	</div>
+	<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer","area":"footer"} /-->

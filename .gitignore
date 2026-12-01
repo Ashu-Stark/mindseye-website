@@ -1,0 +1,7 @@
+# Allow-list: ignore everything, then include only what belongs in the public repo.
+/*
+!/.gitignore
+!/README.md
+!/blueprint.json
+!/blueprint-demo.json
+!/mindseye-theme/

@@ -1,0 +1,247 @@
+/* =====================================================================
+   Motion layer (assets/js/motion.js). Reveal/entrance effects are
+   active only when JS adds .me-motion to <html>, which it skips for
+   prefers-reduced-motion. Without JS everything is visible and static.
+   ===================================================================== */
+
+/* Scroll progress bar */
+.me-progress {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 3px;
+	z-index: 100000;
+	transform-origin: 0 50%;
+	transform: scaleX(0);
+	background: linear-gradient(90deg, var(--wp--preset--color--blue), var(--wp--preset--color--red));
+	pointer-events: none;
+}
+.admin-bar .me-progress {
+	top: var(--wp-admin--admin-bar--height, 0);
+}
+
+/* Header tightens and lifts once scrolled */
+.wp-site-blocks > header.wp-block-template-part .me-header {
+	transition: padding 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+.wp-site-blocks > header.wp-block-template-part.is-scrolled .me-header {
+	padding-top: 0.6rem !important;
+	padding-bottom: 0.6rem !important;
+	background-color: #fff !important;
+	box-shadow: 0 10px 30px rgba(4, 31, 109, 0.1);
+}
+
+/* Nav underline */
+.me-header .wp-block-navigation-item__content {
+	position: relative;
+}
+.me-header .wp-block-navigation-item__content::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -4px;
+	height: 2px;
+	background: var(--wp--preset--color--red);
+	transform: scaleX(0);
+	transform-origin: 0 50%;
+	transition: transform 0.25s ease;
+}
+.me-header .wp-block-navigation-item__content:hover::after,
+.me-header .current-menu-item > .wp-block-navigation-item__content::after,
+.me-header [aria-current="page"]::after {
+	transform: scaleX(1);
+}
+
+/* Buttons: lift + sheen */
+.wp-block-button__link,
+.me-form .wp-element-button {
+	position: relative;
+	overflow: hidden;
+	transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.wp-block-button__link:hover,
+.me-form .wp-element-button:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 10px 24px rgba(18, 100, 216, 0.28);
+}
+.wp-block-button__link::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+	transform: translateX(-120%);
+	transition: transform 0.6s ease;
+	pointer-events: none;
+}
+.wp-block-button__link:hover::before {
+	transform: translateX(120%);
+}
+
+/* ---------- Reveal ---------- */
+.me-motion .me-reveal {
+	opacity: 0;
+	transform: translate3d(0, 28px, 0);
+	transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+	transition-delay: var(--me-delay, 0ms);
+}
+.me-motion .me-reveal.is-in {
+	opacity: 1;
+	transform: none;
+}
+.me-motion .me-gallery > figure.me-reveal {
+	transform: scale(0.92) translate3d(0, 30px, 0);
+}
+.me-motion .me-gallery > figure.me-reveal.is-in {
+	transform: none;
+}
+
+/* ---------- Hero ---------- */
+.me-hero {
+	overflow: hidden;
+}
+.me-motion .me-hero .wp-block-cover__image-background {
+	transform: scale(1.08);
+	will-change: transform;
+	animation: me-kenburns 18s ease-out both;
+}
+@keyframes me-kenburns {
+	from { scale: 1.12; }
+	to { scale: 1; }
+}
+.me-motion .me-hero .wp-block-cover__inner-container > * {
+	opacity: 0;
+	transform: translate3d(-30px, 0, 0);
+	transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.me-motion .me-hero.is-ready .wp-block-cover__inner-container > * {
+	opacity: 1;
+	transform: none;
+}
+.me-motion .me-hero .wp-block-cover__inner-container > *:nth-child(2) { transition-delay: 0.12s; }
+.me-motion .me-hero .wp-block-cover__inner-container > *:nth-child(3) { transition-delay: 0.24s; }
+.me-motion .me-hero .wp-block-cover__inner-container > *:nth-child(4) { transition-delay: 0.36s; }
+
+/* Decorative floating glow in the hero (depth) */
+.me-hero::after {
+	content: "";
+	position: absolute;
+	right: 8%;
+	top: 18%;
+	width: 280px;
+	height: 280px;
+	border-radius: 50%;
+	background: radial-gradient(circle at 30% 30%, rgba(143, 180, 245, 0.45), rgba(18, 100, 216, 0) 70%);
+	pointer-events: none;
+	z-index: 1;
+}
+.me-motion .me-hero::after {
+	animation: me-float 9s ease-in-out infinite;
+}
+@keyframes me-float {
+	0%, 100% { transform: translate3d(0, 0, 0); }
+	50% { transform: translate3d(-20px, 24px, 0); }
+}
+
+/* Photo inside a card zooms gently */
+.me-photo-card > figure {
+	overflow: hidden;
+}
+.me-photo-card img {
+	transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.me-photo-card:hover img {
+	transform: scale(1.06);
+}
+
+/* ---------- Gallery ---------- */
+.me-gallery figure {
+	overflow: hidden;
+	border-radius: 10px;
+	transition: box-shadow 0.4s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.8s ease;
+}
+.me-gallery img {
+	transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.4s ease;
+}
+.me-gallery figure:hover img {
+	transform: scale(1.07);
+	filter: saturate(1.15);
+}
+.me-gallery figure:hover {
+	box-shadow: 0 20px 40px rgba(4, 31, 109, 0.2);
+	z-index: 2;
+}
+
+/* Depth glow on navy sections */
+.has-navy-background-color.alignfull {
+	position: relative;
+	overflow: hidden;
+	isolation: isolate;
+}
+.has-navy-background-color.alignfull::before {
+	content: "";
+	position: absolute;
+	width: 520px;
+	height: 520px;
+	right: -160px;
+	top: -160px;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(18, 100, 216, 0.45), transparent 65%);
+	z-index: -1;
+	pointer-events: none;
+}
+
+/* FAQ: plus/close icon + content fade */
+.me-faq summary {
+	list-style: none;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+}
+.me-faq summary::-webkit-details-marker {
+	display: none;
+}
+.me-faq summary::after {
+	content: "+";
+	font-size: 1.5rem;
+	font-weight: 400;
+	line-height: 1;
+	color: var(--wp--preset--color--blue);
+	transition: transform 0.3s ease;
+}
+.me-faq details[open] summary::after {
+	transform: rotate(45deg);
+}
+.me-faq details[open] > :not(summary) {
+	animation: me-fade-down 0.35s ease both;
+}
+@keyframes me-fade-down {
+	from { opacity: 0; transform: translateY(-6px); }
+	to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		animation: none !important;
+		transition: none !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* Per-block entrance animations (block sidebar → Motion Effects) */
+.me-motion .me-anim {
+	opacity: 0;
+	transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+	transition-delay: var(--me-anim-delay, 0ms);
+}
+.me-motion .me-anim[data-me-anim="fade-up"] { transform: translateY(32px); }
+.me-motion .me-anim[data-me-anim="fade-down"] { transform: translateY(-32px); }
+.me-motion .me-anim[data-me-anim="fade-left"] { transform: translateX(-40px); }
+.me-motion .me-anim[data-me-anim="fade-right"] { transform: translateX(40px); }
+.me-motion .me-anim[data-me-anim="zoom-in"] { transform: scale(0.9); }
+.me-motion .me-anim.is-in {
+	opacity: 1;
+	transform: none;
+}

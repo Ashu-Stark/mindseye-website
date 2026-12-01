@@ -1,0 +1,604 @@
+/*
+Theme Name: MindsEye
+Description: Block theme for MindsEye Consultants, a learning & development firm. Rebuilt from mindseyeconsultants.com.
+Version: 1.0.0
+Requires at least: 6.6
+Requires PHP: 7.4
+Text Domain: mindseye
+License: GPL-2.0-or-later
+*/
+
+/* Small touches theme.json can't express. */
+
+.me-card {
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.me-card:hover {
+	box-shadow: 0 12px 28px rgba(4, 31, 109, 0.12);
+}
+.me-card:not(.me-tilt):hover {
+	transform: translateY(-4px);
+}
+
+.me-stat-number {
+	font-variant-numeric: tabular-nums;
+}
+
+.me-step-number {
+	letter-spacing: 0.1em;
+}
+
+/* ---------- Page rhythm: full-bleed sections sit flush against each other ---------- */
+.wp-site-blocks > * + *,
+.wp-block-post-content > .alignfull,
+.wp-block-post-content > .alignfull + *,
+footer.wp-block-template-part > * {
+	margin-block-start: 0;
+	margin-block-end: 0;
+}
+
+/* Sticky header: the <header> wrapper must stick, not the inner group. */
+.wp-site-blocks > header.wp-block-template-part {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+}
+.admin-bar .wp-site-blocks > header.wp-block-template-part {
+	top: var(--wp-admin--admin-bar--height, 0);
+}
+.me-header {
+	box-shadow: 0 1px 0 rgba(4, 31, 109, 0.08);
+}
+
+/* ---------- Eyebrow labels ---------- */
+.me-eyebrow {
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--red);
+}
+.me-eyebrow--light {
+	color: #ffd2d6;
+}
+
+/* ---------- Hero ---------- */
+.me-hero .wp-block-cover__background {
+	background: linear-gradient(90deg, rgba(4, 31, 109, 0.92) 0%, rgba(4, 31, 109, 0.7) 45%, rgba(4, 31, 109, 0.1) 100%) !important;
+	opacity: 1 !important;
+}
+@media (max-width: 781px) {
+	.me-hero .wp-block-cover__background {
+		background: rgba(4, 31, 109, 0.78) !important;
+	}
+}
+/* Keep hero text aligned with the 1200px site grid (content-position resets its width). */
+.me-hero .wp-block-cover__inner-container {
+	width: 100% !important;
+	max-width: 1200px;
+	margin-inline: auto !important;
+}
+.me-hero .wp-block-cover__inner-container > * {
+	max-width: 640px;
+	margin-left: 0 !important;
+}
+.me-hero h1 {
+	line-height: 1.05;
+}
+
+/* Outline buttons on dark backgrounds */
+.me-btn-light .wp-block-button__link {
+	color: #fff;
+	border-color: rgba(255, 255, 255, 0.7);
+	background: transparent;
+}
+.me-btn-light .wp-block-button__link:hover {
+	background: #fff;
+	color: var(--wp--preset--color--navy);
+}
+.is-style-outline > .wp-block-button__link {
+	border-width: 1.5px;
+}
+
+/* ---------- Stat strip overlapping the hero ---------- */
+.me-stat-strip {
+	position: relative;
+	z-index: 2;
+	box-shadow: 0 24px 60px rgba(4, 31, 109, 0.14);
+}
+.me-stat-strip > .wp-block-group {
+	border-left: 3px solid var(--wp--preset--color--blue);
+	padding-left: 1rem;
+}
+.me-stat-strip .me-stat-number {
+	white-space: nowrap;
+	line-height: 1.1;
+	margin: 0;
+}
+.me-stat-strip p {
+	margin: 0;
+}
+
+/* ---------- Cards ---------- */
+.me-photo-card {
+	overflow: hidden;
+}
+.me-photo-card > figure {
+	margin: 0;
+	width: 100%;
+}
+.me-photo-card img {
+	width: 100%;
+	display: block;
+}
+
+/* Numbered steps on navy */
+.me-step {
+	border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Client logos: uniform height, greyscale until hover */
+.me-client-row {
+	align-items: center;
+	row-gap: 2rem !important;
+}
+.me-client-logo {
+	margin: 0;
+}
+.me-client-logo img {
+	height: 44px;
+	width: auto;
+	max-width: 150px;
+	object-fit: contain;
+	filter: grayscale(1);
+	opacity: 0.65;
+	transition: filter 0.3s ease, opacity 0.3s ease;
+}
+/* Square logos with built-in padding need more height to match the others */
+.me-client-logo img[src*="/clients/lupin."] {
+	height: 72px;
+	margin-block: -14px;
+}
+.me-client-logo:hover img {
+	filter: none;
+	opacity: 1;
+}
+.me-step h3,
+.me-step p {
+	margin: 0;
+}
+.me-step-index {
+	color: #8fb4f5;
+	min-width: 2.5rem;
+	margin: 0;
+}
+
+/* Client names */
+.me-client-row p {
+	margin: 0;
+	opacity: 0.75;
+	letter-spacing: 0.02em;
+}
+
+/* ---------- Gallery ---------- */
+.me-gallery img {
+	aspect-ratio: 1;
+	object-fit: cover;
+	border-radius: 10px;
+}
+/* Mosaic: every row is one wide (2:1) photo + two squares, alternating sides.
+   Rows: [1 wide, 2, 3] [4, 5, 6 wide] [7 wide, 8, 9] [10, 11, 12 wide] … */
+@media (min-width: 782px) {
+	.me-gallery.wp-block-gallery {
+		display: grid !important;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 16px !important;
+	}
+	.me-gallery.wp-block-gallery > figure {
+		width: auto !important;
+		margin: 0 !important;
+	}
+	.me-gallery.wp-block-gallery > figure:nth-child(6n + 1),
+	.me-gallery.wp-block-gallery > figure:nth-child(6n) {
+		grid-column: span 2;
+	}
+	.me-gallery.wp-block-gallery > figure img {
+		width: 100% !important;
+		height: 100% !important;
+	}
+	.me-gallery.wp-block-gallery > figure:nth-child(6n + 1) img,
+	.me-gallery.wp-block-gallery > figure:nth-child(6n) img {
+		aspect-ratio: auto;
+	}
+}
+
+/* ---------- Experiential activities (Services) ---------- */
+.me-activity {
+	border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+.me-activity .me-step-index {
+	margin: 0;
+}
+.me-activity h3 {
+	margin-top: 0.35rem;
+}
+.me-activity-photos {
+	gap: 12px !important;
+}
+.me-activity-photos figure {
+	margin: 0;
+	overflow: hidden;
+	border-radius: 12px;
+}
+.me-activity-photos img {
+	transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.me-activity-photos figure:hover img {
+	transform: scale(1.06);
+}
+.me-activity:nth-of-type(odd) > .wp-block-column:first-child {
+	order: 2;
+}
+@media (max-width: 781px) {
+	.me-activity:nth-of-type(odd) > .wp-block-column:first-child {
+		order: 0;
+	}
+}
+.me-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	margin-top: 1rem;
+}
+.me-tags span {
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	padding: 0.3rem 0.7rem;
+	border-radius: 999px;
+	border: 1px solid rgba(143, 180, 245, 0.45);
+	color: #dbe6ff;
+}
+
+/* ---------- Moments (About) ---------- */
+.me-moments figure {
+	margin: 0;
+	overflow: hidden;
+	border-radius: 12px;
+}
+.me-moments img {
+	transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.me-moments figure:hover img {
+	transform: scale(1.05);
+}
+@media (min-width: 782px) {
+	.me-moments > figure:nth-child(even) {
+		transform: translateY(2.5rem);
+	}
+	.me-moments {
+		padding-bottom: 2.5rem;
+	}
+}
+
+/* ---------- Contact ---------- */
+.me-channel p {
+	margin: 0;
+}
+.me-channel a {
+	text-decoration: none;
+	color: var(--wp--preset--color--navy);
+	font-weight: 600;
+	overflow-wrap: break-word;
+}
+.me-channel a[href^="mailto:"] {
+	font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+}
+.me-map {
+	border-radius: 10px;
+	overflow: hidden;
+	aspect-ratio: 16 / 9;
+	background: var(--wp--preset--color--mist);
+}
+.me-map iframe {
+	width: 100%;
+	height: 100%;
+	border: 0;
+	display: block;
+}
+
+.me-form {
+	margin-top: 1.5rem;
+}
+.me-form-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem 1.25rem;
+}
+@media (max-width: 600px) {
+	.me-form-grid {
+		grid-template-columns: 1fr;
+	}
+}
+.me-field {
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.4rem;
+}
+.me-field--full {
+	grid-column: 1 / -1;
+}
+.me-field label {
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: var(--wp--preset--color--navy);
+}
+.me-field input[type="text"],
+.me-field input[type="email"],
+.me-field input[type="tel"],
+.me-field select,
+.me-field textarea {
+	font: inherit;
+	font-size: 1rem;
+	padding: 0.75rem 0.9rem;
+	border: 1px solid #cfd8e8;
+	border-radius: 8px;
+	background: #fff;
+	color: var(--wp--preset--color--ink);
+	width: 100%;
+	box-sizing: border-box;
+}
+.me-field input:focus,
+.me-field select:focus,
+.me-field textarea:focus {
+	outline: 2px solid var(--wp--preset--color--blue);
+	outline-offset: 1px;
+	border-color: var(--wp--preset--color--blue);
+}
+.me-consent {
+	flex-direction: row;
+	align-items: flex-start;
+	gap: 0.6rem;
+}
+.me-consent input {
+	margin-top: 0.3rem;
+	width: 1.1rem;
+	height: 1.1rem;
+	flex: none;
+}
+.me-consent label {
+	font-weight: 400;
+	color: var(--wp--preset--color--muted);
+}
+.me-hp {
+	position: absolute !important;
+	left: -9999px !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+.me-form-actions {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	margin-top: 1.25rem;
+}
+.me-form-actions button {
+	cursor: pointer;
+	border: 0;
+}
+.me-form-hint {
+	font-size: 0.85rem;
+	color: var(--wp--preset--color--muted);
+}
+.me-form-notice {
+	padding: 1rem 1.25rem;
+	border-radius: 10px;
+	margin-top: 1rem;
+}
+.me-form-notice--ok {
+	background: #e8f5ec;
+	color: #14532d;
+}
+.me-form-notice--error {
+	background: #fdecee;
+	color: #8a1621;
+}
+
+.me-faq details {
+	border-bottom: 1px solid rgba(4, 31, 109, 0.15);
+	padding: 1rem 0;
+}
+.me-faq summary {
+	cursor: pointer;
+	font-weight: 600;
+	color: var(--wp--preset--color--navy);
+}
+
+.me-plain-list {
+	list-style: none;
+	padding-left: 0;
+}
+.me-plain-list li + li {
+	margin-top: 0.4rem;
+}
+.has-navy-background-color .wp-block-separator {
+	border-color: rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 781px) {
+	.me-header .wp-block-buttons {
+		display: none;
+	}
+}
+
+/* ---------- Leadership + testimonials ---------- */
+.me-leader {
+	width: 280px;
+	max-width: 100%;
+}
+.me-leader p,
+.me-quote p {
+	margin: 0;
+}
+.me-quote-text::before {
+	content: "\201C";
+	display: block;
+	font-size: 3.5rem;
+	line-height: 0.6;
+	color: var(--wp--preset--color--red);
+	margin-bottom: 0.75rem;
+}
+.me-quote > .wp-block-group {
+	margin-top: auto;
+}
+.me-quote figure {
+	margin: 0;
+	flex: none;
+}
+
+.me-ticks li::marker {
+	content: "✔  ";
+	color: #8fb4f5;
+}
+.me-ticks li + li {
+	margin-top: 0.4rem;
+}
+
+/* Responsive visibility (block sidebar → Responsive) */
+@media (min-width: 1025px) {
+	.me-hide-desktop { display: none !important; }
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+	.me-hide-tablet { display: none !important; }
+}
+@media (max-width: 767px) {
+	.me-hide-mobile { display: none !important; }
+}
+
+/* ---------- Blog ---------- */
+.me-post-card {
+	overflow: hidden;
+	height: 100%;
+}
+.me-post-card > .wp-block-post-featured-image {
+	margin: 0;
+	overflow: hidden;
+}
+.me-post-card > .wp-block-post-featured-image img {
+	transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.me-post-card:hover > .wp-block-post-featured-image img {
+	transform: scale(1.05);
+}
+.me-post-card > .wp-block-group {
+	flex: 1;
+}
+.me-post-card .wp-block-post-title {
+	margin: 0;
+	line-height: 1.3;
+}
+.me-post-card .wp-block-post-title a {
+	text-decoration: none;
+	color: var(--wp--preset--color--navy);
+}
+.me-post-card .wp-block-post-excerpt {
+	margin: 0;
+}
+.me-post-card .wp-block-post-excerpt__excerpt {
+	margin: 0;
+}
+.wp-block-post-terms.me-eyebrow a {
+	color: inherit;
+	text-decoration: none;
+}
+.me-read-more {
+	margin-top: auto;
+	font-weight: 600;
+	font-size: 0.95rem;
+	color: var(--wp--preset--color--blue);
+	text-decoration: none;
+}
+.me-read-more:hover {
+	text-decoration: underline;
+}
+
+/* Category pills */
+.me-cat-pills {
+	list-style: none;
+	padding: 0;
+	margin: var(--wp--preset--spacing--40) 0 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+.me-cat-pills li a {
+	display: inline-block;
+	padding: 0.45rem 1rem;
+	border-radius: 999px;
+	background: #fff;
+	border: 1px solid rgba(4, 31, 109, 0.15);
+	color: var(--wp--preset--color--navy);
+	font-size: 0.9rem;
+	font-weight: 600;
+	text-decoration: none;
+	transition: background-color 0.2s ease, color 0.2s ease;
+}
+.me-cat-pills li a:hover,
+.me-cat-pills li.current-cat a {
+	background: var(--wp--preset--color--navy);
+	color: #fff;
+}
+
+/* Pagination */
+.me-pagination a,
+.me-pagination .page-numbers {
+	display: inline-grid;
+	place-items: center;
+	min-width: 2.5rem;
+	height: 2.5rem;
+	padding: 0 0.75rem;
+	border-radius: 10px;
+	border: 1px solid rgba(4, 31, 109, 0.15);
+	color: var(--wp--preset--color--navy);
+	text-decoration: none;
+	font-weight: 600;
+}
+.me-pagination .page-numbers.current {
+	background: var(--wp--preset--color--navy);
+	color: #fff;
+	border-color: var(--wp--preset--color--navy);
+}
+
+/* Article */
+.me-article .wp-block-post-content {
+	font-size: 1.075rem;
+}
+.me-article .wp-block-post-content h2 {
+	font-size: var(--wp--preset--font-size--x-large);
+	margin-top: 2.2rem;
+}
+.me-article .wp-block-post-content li + li {
+	margin-top: 0.35rem;
+}
+.me-article .wp-block-pullquote {
+	border: 0;
+	border-left: 4px solid var(--wp--preset--color--red);
+	padding: 0.5rem 0 0.5rem 1.5rem;
+	text-align: left;
+	margin: 2rem 0;
+}
+.me-article .wp-block-pullquote p {
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--x-large);
+	color: var(--wp--preset--color--navy);
+	line-height: 1.3;
+}
+.me-article-cta p {
+	margin: 0;
+}
+.me-post-nav a {
+	color: var(--wp--preset--color--navy);
+	font-weight: 600;
+}

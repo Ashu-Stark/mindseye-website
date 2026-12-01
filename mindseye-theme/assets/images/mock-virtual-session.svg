@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Placeholder: virtual training session">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F3F6FB"/>
+      <stop offset="1" stop-color="#dbe5f7"/>
+    </linearGradient>
+    <g id="p">
+      <rect width="300" height="200" rx="14" fill="#1b3a8f"/>
+      <circle cx="150" cy="86" r="34" fill="#8fb4f5" opacity="0.8"/>
+      <path d="M85 200 C85 150 112 132 150 132 C188 132 215 150 215 200 Z" fill="#8fb4f5" opacity="0.8"/>
+      <rect x="14" y="166" width="70" height="20" rx="10" fill="#041F6D" opacity="0.7"/>
+    </g>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <!-- laptop -->
+  <rect x="150" y="140" width="900" height="560" rx="26" fill="#1B1F29"/>
+  <rect x="180" y="170" width="840" height="500" rx="10" fill="#041F6D"/>
+  <path d="M90 720 H1110 L1060 780 H140 Z" fill="#595959"/>
+  <!-- 3 x 2 video tiles -->
+  <use href="#p" x="200" y="190"/>
+  <use href="#p" x="450" y="190" transform="translate(0 0)"/>
+  <use href="#p" x="700" y="190"/>
+  <use href="#p" x="200" y="420"/>
+  <use href="#p" x="450" y="420"/>
+  <use href="#p" x="700" y="420"/>
+  <rect x="450" y="190" width="300" height="200" rx="14" fill="none" stroke="#C8202F" stroke-width="6"/>
+  <!-- label -->
+  <rect x="440" y="60" width="320" height="56" rx="28" fill="#041F6D"/>
+  <text x="600" y="97" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="3" fill="#ffffff">MOCK PHOTO</text>
+</svg>
