@@ -9,11 +9,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MINDSEYE_SETUP_VERSION', '3' );
+define( 'MINDSEYE_SETUP_VERSION', '5' );
 
 require_once get_theme_file_path( 'inc/enquiry.php' );
 require_once get_theme_file_path( 'inc/editor.php' );
 require_once get_theme_file_path( 'inc/blog-seed.php' );
+require_once get_theme_file_path( 'inc/elementor-pages.php' );
 
 /**
  * Fonts + theme stylesheet (front end and editor).
@@ -21,13 +22,15 @@ require_once get_theme_file_path( 'inc/blog-seed.php' );
 function mindseye_assets() {
 	wp_enqueue_style(
 		'mindseye-fonts',
-		'https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap',
+		'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap',
 		array(),
 		null
 	);
 	$ver = wp_get_theme()->get( 'Version' );
 	wp_enqueue_style( 'mindseye', get_stylesheet_uri(), array( 'mindseye-fonts' ), $ver );
-	wp_enqueue_style( 'mindseye-motion', get_theme_file_uri( 'assets/css/motion.css' ), array( 'mindseye' ), $ver );	wp_enqueue_script(
+	wp_enqueue_style( 'mindseye-motion', get_theme_file_uri( 'assets/css/motion.css' ), array( 'mindseye' ), $ver );
+	wp_enqueue_style( 'mindseye-modern', get_theme_file_uri( 'assets/css/modern.css' ), array( 'mindseye-motion' ), $ver );
+	wp_enqueue_script(
 		'mindseye-motion',
 		get_theme_file_uri( 'assets/js/motion.js' ),
 		array(),
@@ -39,7 +42,7 @@ add_action( 'wp_enqueue_scripts', 'mindseye_assets' );
 
 function mindseye_editor_assets() {
 	add_editor_style( array(
-		'https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap',
+		'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap',
 		'style.css',
 	) );
 }
@@ -107,6 +110,9 @@ function mindseye_setup_site() {
 	flush_rewrite_rules( false );
 
 	mindseye_seed_posts();
+
+	// Elementor (if active): build Home/Services/About/Contact as Elementor pages.
+	mindseye_setup_elementor();
 
 	update_option( 'mindseye_setup_version', MINDSEYE_SETUP_VERSION );
 }

@@ -26,6 +26,16 @@
 			}
 		},
 		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "elementor"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
 			"step": "installTheme",
 			"themeData": {
 				"resource": "git:directory",

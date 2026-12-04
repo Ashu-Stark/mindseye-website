@@ -24,6 +24,16 @@
 			}
 		},
 		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "elementor"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
 			"step": "activateTheme",
 			"themeFolderName": "mindseye"
 		},

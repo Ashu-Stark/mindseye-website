@@ -199,6 +199,9 @@ function mindseye_pages_screen() {
 		$slug = sanitize_key( wp_unslash( $_POST['mindseye_reset'] ) );
 		$page = get_page_by_path( $slug, OBJECT, 'page' );
 		if ( $page && current_user_can( 'edit_post', $page->ID ) && mindseye_apply_design( $page->ID, $slug ) ) {
+			if ( function_exists( 'mindseye_build_elementor_page' ) ) {
+				mindseye_build_elementor_page( $page->ID, $slug, true );
+			}
 			/* translators: %s: page title */
 			$notice = sprintf( __( '“%s” was reset to the theme design. The previous version is kept under Revisions.', 'mindseye' ), $page->post_title );
 		}

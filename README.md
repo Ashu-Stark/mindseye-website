@@ -40,6 +40,24 @@ Open the URL it prints (usually http://127.0.0.1:9400). Admin login: `admin` / `
 2. Copy `mindseye-theme` into the site's `app/public/wp-content/themes/` as `mindseye`.
 3. wp-admin → Appearance → Themes → activate **MindsEye**. Pages are created automatically.
 
+## Elementor (v1.1)
+The site uses the free **Elementor** plugin. The blueprints install it automatically; on real
+hosting, install it from Plugins → Add New. When Elementor is active, the theme builds **Home,
+Services, About and Contact as Elementor pages** made of native widgets: containers, heading,
+text, image, button, counter, icon box, icon list, basic gallery, testimonial, toggle, Google
+Maps, and a shortcode for the enquiry form.
+- **Edit:** open a page → **Edit with Elementor**. Sections are named in the Structure panel.
+- **Styling:** comes from `assets/css/modern.css` through the CSS classes on each element
+  (Advanced → CSS Classes, prefix `mx-`). Elementor's own style controls still work and win.
+- **Site settings** (Elementor → Site Settings): brand colours are preset. Page width is 1200px.
+  CSS print method is "internal" (inline), so no files are generated in uploads.
+- **Header, footer and closing banner** stay in the theme (Appearance → Editor). Editing those in
+  Elementor needs Elementor Pro's Theme Builder.
+- **Reset:** Appearance → MindsEye Pages → *Reset to theme design* rebuilds the Elementor version
+  too. Pages already edited in Elementor are never overwritten automatically.
+- **Without Elementor**, pages fall back to the block design, so nothing breaks.
+- Typography is modernized: Plus Jakarta Sans for headings, Inter for text.
+
 ## Editing content (Elementor-style, no plugin)
 
 Go to **Appearance → MindsEye Pages → Edit visually**.
